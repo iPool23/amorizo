@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "name": "Ericito",
+  "author": "User",
+  "version": "1.0.0",
+  "description": "Un lindo erizo de escritorio animado",
+  "viewBox": {
+    "x": 0,
+    "y": 0,
+    "width": 200,
+    "height": 200
+  },
+  "eyeTracking": {
+    "enabled": false,
+    "states": []
+  },
+  "sleepSequence": {
+    "mode": "direct"
+  },
+  "states": {
+    "idle": ["erizo-idle-blink.svg"],
+    "thinking": ["erizo-idle-blink.svg"],
+    "working": ["erizo-idle-blink.svg"],
+    "juggling": ["erizo-idle-blink.svg"],
+    "error": { "fallbackTo": "attention" },
+    "attention": ["erizo-idle-blink.svg"],
+    "notification": ["erizo-idle-blink.svg"],
+    "sleeping": ["erizo-sleep.svg"],
+    "waking": ["erizo-waking.svg"]
+  },
+  "reactions": {
+    "click": { "file": "erizo-heart.svg", "duration": 2000 }
+  },
+  "followMouse": {
+    "enabled": true,
+    "file": "erizo-walk.svg",
+    "speed": 260,
+    "stopDistance": 40,
+    "resumeDistance": 90,
+    "anchorOffsetX": 0,
+    "anchorOffsetY": 20,
+    "stepIntervalMs": 33,
+    "watchdogIntervalMs": 300
+  },
+  "miniMode": {
+    "supported": false
+  },
+  "hitBoxes": {
+    "default": { "x": 16, "y": 40, "w": 168, "h": 156 },
+    "sleeping": { "x": 16, "y": 60, "w": 168, "h": 136 }
+  },
+  "objectScale": {
+    "widthRatio": 0.9,
+    "heightRatio": 0.9,
+    "imgWidthRatio": 0.9,
+    "imgOffsetX": 0.05,
+    "imgBottom": 0.05,
+    "offsetX": 0.05,
+    "offsetY": 0.05
+  }
+}

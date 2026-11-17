@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+
+# The chat's private files: her profile and the keys
+perfil/*
+!perfil/perfil.ejemplo.md

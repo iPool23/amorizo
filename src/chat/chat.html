@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none';">
+  <link rel="stylesheet" href="chat.css">
+  <title>Ericito</title>
+</head>
+<body class="side-right">
+  <div class="panel" id="panel">
+    <header class="header">
+      <canvas id="avatar" width="44" height="28" aria-hidden="true"></canvas>
+      <div class="title">
+        <strong id="pet-name">Ericito</strong>
+        <span id="status">en tu escritorio</span>
+      </div>
+      <button class="icon-btn" id="btn-memories" type="button" title="Lo que Ericito recuerda" aria-label="Recuerdos">
+        <svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-sound" type="button" title="Sonidos" aria-label="Sonidos">
+        <svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path class="spk" d="M0 3h2V2h1V1h1v6H3V6H2V5H0z"/><path class="wave" d="M6 2h1v1h1v2H7v1H6V5h1V3H6z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-close" type="button" title="Cerrar (Esc)" aria-label="Cerrar">
+        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z"/></svg>
+      </button>
+    </header>
+
+    <!-- Shared with the partner: she always sees that the partner reads this chat and who answers. -->
+    <div class="shared" id="shared" hidden>💌 Tu pareja también lee este chat</div>
+    <div class="link-status" id="link-status" hidden>sin conexión · tus mensajes se enviarán al volver</div>
+
+    <div class="view">
+      <main class="messages" id="messages" aria-live="polite">
+        <button class="older" id="btn-older" type="button" hidden>ver mensajes anteriores</button>
+        <div id="list"></div>
+        <div class="typing" id="typing" hidden>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <!-- Click a message to react with an emoji (click it again to undo). -->
+        <div class="picker" id="picker" role="group" aria-label="Reaccionar" hidden></div>
+      </main>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="attach" title="Mandar una foto" aria-label="Mandar una foto">
+          <svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h3v1h2v1h1v6H0V2h1V1h2zM1 3v4h7V3zM4 3h1v1h1v2H5v1H4V6H3V4h1z"/></svg>
+          <input id="photo-input" type="file" accept="image/*" hidden>
+        </label>
+        <textarea id="input" rows="1" maxlength="4000" placeholder="Escríbele a Ericito…"></textarea>
+        <button class="send" id="btn-send" type="submit" title="Enviar (Enter)" aria-label="Enviar">
+          <svg viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h2v1H6v1H4v1H2v1H0V4h4V3H0z"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <section class="overlay viewer" id="viewer" hidden>
+      <img id="viewer-img" alt="Foto del chat">
+      <button class="pill" id="btn-viewer-close" type="button">cerrar</button>
+    </section>
+
+    <section class="overlay" id="memories" hidden>
+      <div class="sheet">
+        <h2>Lo que Ericito recuerda</h2>
+        <p class="hint">Ericito guarda aquí lo importante que le cuentas para no olvidarlo.</p>
+        <ol id="memory-list"></ol>
+        <button class="pill" id="btn-memories-close" type="button">volver al chat</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="setup" hidden>
+      <form class="sheet" id="setup-form" autocomplete="off">
+        <h2>Configurar a Ericito</h2>
+        <p class="hint" id="setup-hint">Opcional: sin key, Ericito te responde desde la web. Con una API key de Claude propia (console.anthropic.com → API Keys) piensa aquí mismo. Se guarda cifrada solo en esta computadora.</p>
+        <input id="api-key" type="password" placeholder="sk-ant-…" spellcheck="false">
+        <p class="error" id="setup-error" hidden></p>
+        <button class="pill primary" id="btn-save-key" type="submit">guardar</button>
+        <button class="pill" id="btn-setup-cancel" type="button">cancelar</button>
+      </form>
+    </section>
+  </div>
+  <div class="tail" aria-hidden="true"></div>
+
+  <script src="../pixel-art.js"></script>
+  <script src="roles.js"></script>
+  <script src="chat-renderer.js"></script>
+</body>
+</html>

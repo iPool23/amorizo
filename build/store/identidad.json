@@ -1,0 +1,11 @@
+{
+  "nota": "Identidad del paquete de la Microsoft Store (scripts/empaquetar-store.js), copiada de Partner Center > Amorizo > Identidad del producto el 16/11/2026. displayName (Inicio) y nombreFicha (la ficha) son los dos nombres reservados. Hay que enviar la app a la Store antes del 16/02/2027 o se pierde la reserva.",
+  "identityName": "IASystemsData.Amorizo",
+  "publisher": "CN=46BE8C3B-20E6-4E0B-82B1-1B59C56D704F",
+  "publisherDisplayName": "IA Systems & Data",
+  "displayName": "Amorizo",
+  "nombreFicha": "Amorizo: mascota virtual para parejas",
+  "storeId": "9NPKQ4WMCPWT",
+  "packageFamilyName": "IASystemsData.Amorizo_f7q6tpqyjzwhm",
+  "url": "https://apps.microsoft.com/detail/9NPKQ4WMCPWT"
+}
