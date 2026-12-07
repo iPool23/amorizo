@@ -1,6 +1,6 @@
 {
   "name": "erizo-on-desk",
-  "version": "0.19.1",
+  "version": "0.19.2",
   "description": "Ericito, a pixel-art desktop hedgehog you can chat with (Claude API).",
   "main": "src/main.js",
   "scripts": {
