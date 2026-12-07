@@ -42,9 +42,11 @@ function powershell(command) {
 }
 
 const psQuote = (s) => `'${String(s).replace(/'/g, "''")}'`;
-// electron-builder writes these into the manifest as they are: "IA Systems &
-// Data" would break the XML.
-const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// For extensiones.xml, which goes into the manifest as it is: "IA Systems &
+// Data" would break the XML. The appx options below go plain: electron-builder
+// (26.18 and up) escapes them itself, and escaping them here too made "&amp;amp;",
+// which Partner Center rejected as a publisher that isn't ours (0.19.2).
+const xml =(s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function unregister() {
   powershell(`Get-AppxPackage -Name ${psQuote(identity.identityName)} | Remove-AppxPackage`);
@@ -83,8 +85,8 @@ if (args.includes("--quitar")) {
     appx: {
       identityName: identity.identityName,
       publisher: identity.publisher,
-      publisherDisplayName: xml(identity.publisherDisplayName),
-      displayName: xml(identity.displayName),
+      publisherDisplayName: identity.publisherDisplayName,
+      displayName: identity.displayName,
       applicationId: APP_ID,
       backgroundColor: "transparent",
       languages: ["es"],
@@ -111,6 +113,15 @@ if (args.includes("--quitar")) {
 
   const msix = path.join(OUT, `Erizo-on-Desk-${pkg.version}-x64.msix`);
   if (!fs.existsSync(msix)) fail(`Falta ${path.basename(msix)}`);
+  // Partner Center compares the publisher's name with the account's, letter by letter.
+  const manifest = powershell(
+    `Add-Type -AssemblyName System.IO.Compression.FileSystem; $z = [IO.Compression.ZipFile]::OpenRead(${psQuote(msix)}); ` +
+      `try { $r = New-Object IO.StreamReader($z.GetEntry('AppxManifest.xml').Open()); $r.ReadToEnd() } finally { $z.Dispose() }`,
+  );
+  const shown = (manifest.match(/<PublisherDisplayName>([^<]*)<\/PublisherDisplayName>/) || [])[1];
+  if (shown !== xml(identity.publisherDisplayName)) {
+    fail(`El manifiesto dice PublisherDisplayName «${shown}» y Partner Center espera «${xml(identity.publisherDisplayName)}»`);
+  }
   console.log(`✔ ${path.relative(ROOT, msix)} (${(fs.statSync(msix).size / 1048576).toFixed(0)} MB) · ${identity.identityName} ${pkg.version}.0`);
   if (identity.provisional) {
     console.log("⚠ Identidad provisional (build/store/identidad.json): sirve para probarlo aquí; para subirlo, primero la de Partner Center.");
